@@ -22,14 +22,13 @@ export function StaybookIntegration() {
               Seamless Staybook Integration
             </h2>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed text-pretty">
-              Connect YourVoice.ai directly to your Staybook PMS for instant access to bookings, availability, and guest
-              information.
+              Your AI receptionist connects directly to Staybook for real-time bookings, availability, and payment follow-ups.
             </p>
 
             <div className="mb-8 space-y-4">
               {integrationFeatures.map((feature, index) => (
                 <div key={index} className="flex items-center gap-3">
-                  <CheckCircle className="h-5 w-5 flex-shrink-0 text-primary" />
+                  <CheckCircle className="h-5 w-5 shrink-0 text-primary" />
                   <span className="text-base">{feature}</span>
                 </div>
               ))}
@@ -43,7 +42,7 @@ export function StaybookIntegration() {
 
           <div className="rounded-2xl border bg-card p-8 shadow-lg">
             <div className="space-y-6">
-              <div className="flex aspect-video items-center justify-center rounded-lg bg-gradient-to-br from-primary/10 to-accent/10">
+              <div className="flex aspect-video items-center justify-center rounded-lg bg-linear-to-br from-primary/10 to-accent/10">
                 <div className="text-center">
                   <div className="mb-4 text-6xl">🔌</div>
                   <p className="text-lg font-semibold">Staybook PMS</p>
@@ -55,11 +54,15 @@ export function StaybookIntegration() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="rounded-lg border bg-muted/50 p-4 text-center">
                   <div className="text-2xl font-bold">127</div>
-                  <div className="text-sm text-muted-foreground">Rooms Available</div>
+                  <div className="text-sm text-muted-foreground">
+                    Rooms Available
+                  </div>
                 </div>
                 <div className="rounded-lg border bg-muted/50 p-4 text-center">
                   <div className="text-2xl font-bold">98%</div>
-                  <div className="text-sm text-muted-foreground">Sync Success</div>
+                  <div className="text-sm text-muted-foreground">
+                    Sync Success
+                  </div>
                 </div>
               </div>
             </div>
@@ -67,5 +70,5 @@ export function StaybookIntegration() {
         </div>
       </div>
     </section>
-  )
+  );
 }

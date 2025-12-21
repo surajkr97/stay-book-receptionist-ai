@@ -35,7 +35,12 @@ export function DemoSection() {
   return (
     <section id="demo" className="relative py-24 lg:py-32 overflow-hidden">
       <AnimatedGradientBackground />
-      <audio ref={audioRef} src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Staybook%20AI-0UDCPDKUGVZP1j1YQAuqE5z5l2kdGA.mp3" onEnded={handleAudioEnded} preload="auto" />
+      <audio
+        ref={audioRef}
+        src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Staybook%20AI-0UDCPDKUGVZP1j1YQAuqE5z5l2kdGA.mp3"
+        onEnded={handleAudioEnded}
+        preload="auto"
+      />
 
       <div className="container relative mx-auto px-4">
         <div className="mx-auto max-w-4xl">
@@ -44,9 +49,11 @@ export function DemoSection() {
               <Play className="mr-1 h-3 w-3" />
               Live Demo
             </Badge>
-            <h2 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl mb-4">See It In Action</h2>
+            <h2 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl mb-4">
+              Hear It Close a Booking — Live
+            </h2>
             <p className="text-lg text-muted-foreground text-pretty">
-              Experience how YourVoice.ai understands and responds to guest queries
+              Listen to a real hotel booking call handled by AI.
             </p>
           </div>
 
@@ -78,12 +85,15 @@ export function DemoSection() {
               <div className="w-full space-y-4">
                 <div className="rounded-lg border bg-muted/50 p-4">
                   <p className="mb-1 text-sm font-semibold">Guest:</p>
-                  <p className="text-muted-foreground">"Check available rooms near the beach area"</p>
+                  <p className="text-muted-foreground">
+                    "Check available rooms near the beach area"
+                  </p>
                 </div>
                 <div className="rounded-lg border border-primary/30 bg-primary/5 p-4">
                   <p className="mb-1 text-sm font-semibold">YourVoice.ai:</p>
                   <p className="text-muted-foreground">
-                    "I found 3 deluxe rooms available near the beach. Would you like to see pricing and amenities?"
+                    "I found 3 deluxe rooms available near the beach. Would you
+                    like to see pricing and amenities?"
                   </p>
                 </div>
               </div>
@@ -92,5 +102,5 @@ export function DemoSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -5,25 +5,26 @@ import { AnimatedGradientBackground } from "@/components/ui/animated-gradient-ba
 const steps = [
   {
     icon: Mic,
-    title: "Guest speaks in Hindi or English",
-    description: "Natural voice conversations in the guest's preferred language",
+    title: "Guest calls in Hindi or English",
+    description: "Natural booking conversations in the guest's language",
   },
   {
     icon: Brain,
-    title: "AI understands hotel & booking queries",
-    description: "Advanced AI processes requests with context awareness",
+    title: "AI understands booking intent & dates",
+    description:
+      "Handles “aaj / kal / parson”, room types, pricing & availability",
   },
   {
     icon: Plug,
-    title: "Connects with Staybook PMS",
-    description: "Seamless integration with your property management system",
+    title: "Connected to Staybook PMS",
+    description: "Live availability, pricing & booking rules sync in real-time",
   },
   {
     icon: CheckCircle,
-    title: "Action completed or staff notified",
-    description: "Automated responses or intelligent handover to your team",
+    title: "Booking closed or payment followed up",
+    description: "Automated confirmations or smart handover to staff",
   },
-]
+];
 
 export function HowItWorks() {
   return (
@@ -55,7 +56,7 @@ export function HowItWorks() {
               <h3 className="mb-2 text-lg font-semibold text-balance">{step.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed text-pretty">{step.description}</p>
               {index < steps.length - 1 && (
-                <div className="absolute left-[60%] top-10 hidden h-0.5 w-[80%] bg-gradient-to-r from-primary/30 to-transparent lg:block" />
+                <div className="absolute left-[60%] top-10 hidden h-0.5 w-[80%] bg-linear-to-r from-primary/30 to-transparent lg:block" />
               )}
             </div>
           ))}

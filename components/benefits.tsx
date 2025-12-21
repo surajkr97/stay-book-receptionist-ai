@@ -5,12 +5,12 @@ import { GridBackground } from "@/components/ui/grid-background"
 const benefits = [
   {
     icon: TrendingDown,
-    title: "Reduce Front Desk Workload",
-    description: "Automate routine queries and free up staff for complex tasks",
+    title: "Recover Lost Revenue",
+    description: "Missed calls convert into bookings automatically",
   },
   {
     icon: Zap,
-    title: "Faster Guest Support",
+    title: "Higher Conversion per Call",
     description: "Instant responses to common questions and requests",
   },
   {
@@ -21,9 +21,9 @@ const benefits = [
   {
     icon: Star,
     title: "Better Guest Experience",
-    description: "Personalized, immediate assistance in their language",
+    description: "Staff focuses on guests, not phones",
   },
-]
+];
 
 export function Benefits() {
   return (
@@ -48,7 +48,7 @@ export function Benefits() {
               className="group rounded-lg border bg-card p-6 transition-all hover:shadow-lg hover:border-primary/50"
             >
               <div className="flex gap-4">
-                <div className="flex-shrink-0">
+                <div className="shrink-0">
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
                     <benefit.icon className="h-6 w-6 text-primary" />
                   </div>

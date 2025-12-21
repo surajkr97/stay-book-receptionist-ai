@@ -16,14 +16,17 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-              <Mic className="h-5 w-5 text-primary-foreground" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+              <Mic className="h-4 w-4 text-primary-foreground" />
             </div>
-            <span className="text-xl font-bold">YourVoice.ai</span>
+            <span className="text-xl font-bold">
+              StayBook
+              <span className="text-primary">Voice</span>
+            </span>
           </div>
 
           <div className="hidden md:flex items-center gap-8">
@@ -31,7 +34,7 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="text-sm font-medium text-muted-foreground transition-colors duration-300 ease-out hover:text-foreground"
               >
                 {link.label}
               </a>
@@ -39,10 +42,19 @@ export function Navbar() {
           </div>
 
           <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" size="sm">
+            {/* <Button variant="ghost" size="sm">
               Sign In
+            </Button> */}
+            <Button
+              size="sm"
+              onClick={() => {
+                document
+                  .getElementById("cta-section")
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              Get Started
             </Button>
-            <Button size="sm">Get Started</Button>
           </div>
 
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -52,7 +64,7 @@ export function Navbar() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right">
-              <div className="flex flex-col gap-6 mt-8">
+              <div className="flex flex-col gap-6 mt-8 items-center">
                 {navLinks.map((link) => (
                   <a
                     key={link.href}
@@ -63,9 +75,20 @@ export function Navbar() {
                     {link.label}
                   </a>
                 ))}
-                <div className="flex flex-col gap-4 pt-4 border-t">
-                  <Button variant="ghost">Sign In</Button>
-                  <Button>Get Started</Button>
+                <div className="w-full pt-4 border-t">
+                  <div className="flex flex-col items-center gap-4">
+                    {/* <Button variant="ghost">Sign In</Button> */}
+                    <Button
+                      onClick={() => {
+                        setIsOpen(false);
+                        document
+                          .getElementById("cta-section")
+                          ?.scrollIntoView({ behavior: "auto" });
+                      }}
+                    >
+                      Get Started
+                    </Button>
+                  </div>
                 </div>
               </div>
             </SheetContent>
@@ -73,5 +96,5 @@ export function Navbar() {
         </div>
       </div>
     </nav>
-  )
+  );
 }

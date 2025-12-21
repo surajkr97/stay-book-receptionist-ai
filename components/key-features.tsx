@@ -5,40 +5,30 @@ import { ParticlesBackground } from "@/components/ui/particles-background"
 const features = [
   {
     icon: Mic,
-    title: "Real-time Voice Conversations",
-    description: "Natural, human-like interactions with instant responses",
+    title: "Call Answering & Missed Call Recovery",
+    description: "Every inquiry is captured, even at night",
   },
   {
     icon: HelpCircle,
-    title: "Hotel FAQs",
-    description: "Check-in, checkout, amenities, and general inquiries",
+    title: "Price Inquiry Follow-ups",
+    description: "No more “rate pooch ke gayab” guests",
   },
   {
     icon: Bell,
-    title: "Room Service via Voice",
-    description: "Order food, request housekeeping, and more",
+    title: "Date & Availability Clarification",
+    description: "Handles common confusion automatically",
   },
   {
     icon: Phone,
-    title: "Call Handling / IVR Replacement",
-    description: "Smart call routing and automated phone support",
-  },
-  {
-    icon: FileText,
     title: "Booking & Cancellation Queries",
     description: "Handle reservations and modifications effortlessly",
   },
   {
     icon: Users,
-    title: "Smart Handover to Human Staff",
+    title: "Smart Human Handover",
     description: "Seamless transfer when human assistance is needed",
   },
-  {
-    icon: Plug,
-    title: "Seamless Staybook PMS Integration",
-    description: "Direct connection to your property management system",
-  },
-]
+];
 
 export function KeyFeatures() {
   return (
