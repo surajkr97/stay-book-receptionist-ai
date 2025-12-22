@@ -2,7 +2,7 @@
 
 export function LightRaysBackground() {
   return (
-    <div className="absolute inset-0 overflow-hidden">
+    <div className="block md:hidden absolute inset-0 overflow-hidden">
       {/* Base gradient background */}
       <div className="absolute inset-0 bg-linear-to-b from-background via-primary/5 to-background" />
 

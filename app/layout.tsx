@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import LightRays from "@/components/LightRays";
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -39,9 +40,22 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`font-sans antialiased`}>
+        <div className="absolute inset-0 top-0 z-[-1] min-h-screen">
+          <LightRays
+            raysOrigin="top-center"
+            raysColor=""
+            raysSpeed={1.4}
+            lightSpread={1.4}
+            rayLength={2.2}
+            followMouse={true}
+            mouseInfluence={0.25}
+            noiseAmount={0.0}
+            distortion={0.01}
+          />
+        </div>
         {children}
         <Analytics />
       </body>
     </html>
-  )
+  );
 }

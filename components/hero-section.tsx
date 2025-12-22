@@ -22,7 +22,7 @@ export function HeroSection() {
     }
   }
 
-  const handleAudioEnded = () => {
+  const handleAudioEnded = (): void => {
     setIsPlaying(false)
   }
 
