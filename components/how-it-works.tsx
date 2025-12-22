@@ -49,9 +49,9 @@ export function HowItWorks() {
                 <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-primary/30 bg-background/50 backdrop-blur-sm">
                   <step.icon className="h-8 w-8 text-primary" />
                 </div>
-                <div className="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground shadow-lg">
+                {/* <div className="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground shadow-lg">
                   {index + 1}
-                </div>
+                </div> */}
               </div>
               <h3 className="mb-2 text-lg font-semibold text-balance">{step.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed text-pretty">{step.description}</p>

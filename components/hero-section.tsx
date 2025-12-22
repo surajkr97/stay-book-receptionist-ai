@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Mic, ArrowRight } from "lucide-react"
 import { LightRaysBackground } from "@/components/ui/light-rays-background"
 import { useState, useRef, useEffect } from "react"
+import Link from "next/link"
 
 export function HeroSection() {
   const [isPlaying, setIsPlaying] = useState(false)
@@ -49,7 +50,7 @@ export function HeroSection() {
           <h1 className="mb-6 text-5xl font-bold tracking-tight text-balance sm:text-6xl lg:text-7xl">
             Booking Revenue OS,{" "}
             <span className="bg-linear-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              for Budget Hotels in India
+              for Modern Hotels in India
             </span>
           </h1>
 
@@ -67,14 +68,20 @@ export function HeroSection() {
               <Mic className="mr-2 h-5 w-5" />
               {isPlaying ? "Playing..." : "Talk to AI"}
             </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="w-full sm:w-auto text-base px-8 bg-transparent"
+            <Link
+              href="https://dashboard.staybook.in/login"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Integrate with Staybook
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="w-full bg-transparent px-8 text-base sm:w-auto"
+              >
+                Sign in to Staybook
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </div>
 
           <div className="mt-20">

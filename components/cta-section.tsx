@@ -16,29 +16,28 @@ export function CTASection() {
 
           <div className="relative">
             <h2 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl mb-6">
-              Let Your Hotel Answer Every Booking Call
+              Let <span className="text-primary">StayBookVoice</span> Answer Every Booking Call
             </h2>
             <p className="text-lg text-muted-foreground mb-12 text-pretty leading-relaxed">
               Join hotels that are transforming guest experiences with voice AI
             </p>
 
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-              <Button size="lg" className="w-full sm:w-auto">
+              {/* <Button size="lg" className="w-full sm:w-auto">
                 <Mic className="mr-2 h-5 w-5" />
                 Talk to AI
-              </Button>
+              </Button> */}
               <Button
                 size="lg"
-                variant="outline"
-                className="w-full sm:w-auto bg-transparent"
+                // variant="outline"
+                className="w-full sm:w-auto bg-green-700 hover:bg-green-900 text-white cursor-pointer"
               >
                 <MessageCircle className="mr-2 h-5 w-5" />
                 Connect on WhatsApp
               </Button>
               <Button
                 size="lg"
-                variant="secondary"
-                className="w-full sm:w-auto"
+                className="w-full sm:w-auto cursor-pointer"
               >
                 <Plug className="mr-2 h-5 w-5" />
                 Get Started
