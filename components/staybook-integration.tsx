@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { CheckCircle, ArrowRight } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import Link from "next/link"
 
 const integrationFeatures = [
   "Real-time room availability sync",
@@ -22,7 +23,8 @@ export function StaybookIntegration() {
               Seamless Staybook Integration
             </h2>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed text-pretty">
-              Your AI receptionist connects directly to Staybook for real-time bookings, availability, and payment follow-ups.
+              Your AI receptionist connects directly to Staybook for real-time
+              bookings, availability, and payment follow-ups.
             </p>
 
             <div className="mb-8 space-y-4">
@@ -34,10 +36,16 @@ export function StaybookIntegration() {
               ))}
             </div>
 
-            <Button size="lg" className="w-full sm:w-auto">
-              Integrate with Staybook
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+            <Link
+              href="https://dashboard.staybook.in/login"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button size="lg" className="w-full sm:w-auto cursor-pointer">
+                Integrate with Staybook
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </div>
 
           <div className="rounded-2xl border bg-card p-8 shadow-lg">

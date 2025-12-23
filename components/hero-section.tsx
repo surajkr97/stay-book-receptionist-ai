@@ -62,21 +62,21 @@ export function HeroSection() {
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Button
               size="lg"
-              className="w-full sm:w-auto text-base px-8"
+              className="w-full sm:w-auto text-base px-8 cursor-pointer"
               onClick={handleTalkToAI}
             >
               <Mic className="mr-2 h-5 w-5" />
               {isPlaying ? "Playing..." : "Talk to AI"}
             </Button>
             <Link
-              href="https://dashboard.staybook.in/login"
+              href="https://staybook.in"
               target="_blank"
               rel="noopener noreferrer"
             >
               <Button
                 size="lg"
                 variant="outline"
-                className="w-full bg-transparent px-8 text-base sm:w-auto"
+                className="w-full bg-transparent px-8 text-base sm:w-auto cursor-pointer"
               >
                 Sign in to Staybook
                 <ArrowRight className="ml-2 h-4 w-4" />

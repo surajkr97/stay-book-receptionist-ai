@@ -14,19 +14,20 @@ export function LanguageSupport() {
             Speak Naturally, In Your Language
           </h2>
           <p className="text-lg text-muted-foreground mb-12 text-pretty">
-            StayBookVoice understands both Hindi and English, making every guest feel at home
+            StayBookVoice understands both Hindi and English, making every guest
+            feel at home
           </p>
 
           <div className="grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl border bg-linear-to-br from-primary/10 to-primary/5 p-8">
-              <div className="mb-4 text-6xl">🇮🇳</div>
+              <div className="mb-4 text-6xl">&#x1F1EE;&#x1F1F3;</div>
               <h3 className="mb-2 text-2xl font-bold">Hindi</h3>
               <p className="text-muted-foreground">
                 "कमरे की बुकिंग करनी है" — Understood perfectly
               </p>
             </div>
             <div className="rounded-2xl border bg-linear-to-br from-accent/30 to-accent/10 p-8">
-              <div className="mb-4 text-6xl">🇬🇧</div>
+              <div className="mb-4 text-6xl">&#x1F1EC;&#x1F1E7;</div>
               <h3 className="mb-2 text-2xl font-bold">English</h3>
               <p className="text-muted-foreground">
                 "I need to book a room" — Crystal clear

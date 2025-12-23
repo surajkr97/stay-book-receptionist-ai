@@ -1,59 +1,70 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import LightRays from "@/components/LightRays";
-import "./globals.css"
+import type React from "react";
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+import LightRays from "@/components/LightRays";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
+import "./globals.css";
+
+const _geist = Geist({ subsets: ["latin"] });
+const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "YourVoice.ai - Hotel Guest Voice Assistant",
+  title: "StayBookVoice.com - Hotel Guest Voice Assistant",
   description:
     "Bilingual AI voice assistant for hotel guests. Book rooms, ask questions, and request services in Hindi or English.",
-  generator: "v0.app",
+  generator: "SB.app",
   icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/apple-icon.png",
+    icon: "/icon.svg",
   },
-}
+};
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" className="dark">
-      <body className={`font-sans antialiased`}>
-        <div className="absolute inset-0 top-0 z-[-1] min-h-screen">
+      <body className="font-sans antialiased">
+        {/* Background */}
+        <div className="absolute inset-0 z-[-1] min-h-screen">
           <LightRays
             raysOrigin="top-center"
-            raysColor=""
             raysSpeed={1.4}
             lightSpread={1.4}
             rayLength={2.2}
-            followMouse={true}
+            followMouse
             mouseInfluence={0.25}
-            noiseAmount={0.0}
             distortion={0.01}
           />
         </div>
-        {children}
+
+        {/* GLOBAL NAVBAR */}
+        <Navbar />
+
+        {/* PAGE CONTENT */}
+        <main className="min-h-screen">{children}</main>
+
+        {/* GLOBAL FOOTER */}
+        <Footer />
+
+        {/* TOASTIFY (GLOBAL) */}
+        <ToastContainer
+          position="top-right"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop
+          closeOnClick
+          pauseOnHover
+          draggable
+          theme="dark"
+        />
+
         <Analytics />
       </body>
     </html>
