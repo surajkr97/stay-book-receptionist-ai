@@ -14,7 +14,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // Minimal sanitization 
+    // Minimal sanitization
     const escape = (str: string = "") =>
       str.replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -27,17 +27,36 @@ export async function POST(req: Request) {
     });
 
     await transporter.sendMail({
-      from: `"StayBookVoice" <${process.env.EMAIL_USER}>`,
+      from: `"StayBookVoice Team" <${process.env.EMAIL_USER}>`,
       to: process.env.RECEIVER_EMAIL,
-      subject: "🚀 New Demo Request - StayBookVoice",
+      subject: "New Inquiry Received - StayBookVoice",
       html: `
-        <h3>New Demo Request</h3>
-        <p><strong>Hotel:</strong> ${escape(hotel_name)}</p>
-        <p><strong>City:</strong> ${escape(city)}</p>
-        <p><strong>Email:</strong> ${escape(email)}</p>
-        <p><strong>Phone:</strong> ${escape(phone)}</p>
-        <p><strong>Message:</strong><br/>${escape(message)}</p>
-      `,
+    <div style="font-family: Arial, Helvetica, sans-serif; color: #111;">
+      <h2 style="margin-bottom: 8px;">New Inquiry Received</h2>
+      <p style="margin-top: 0; color: #555;">
+        A new inquiry has been submitted through the StayBookVoice website.
+      </p>
+
+      <hr style="margin: 16px 0;" />
+
+      <p><strong>Hotel Name:</strong> ${escape(hotel_name)}</p>
+      <p><strong>City:</strong> ${escape(city)}</p>
+      <p><strong>Email Address:</strong> ${escape(email)}</p>
+      <p><strong>Contact Number:</strong> ${escape(phone)}</p>
+
+      ${
+        message
+          ? `<p><strong>Message:</strong><br />${escape(message)}</p>`
+          : ""
+      }
+
+      <hr style="margin: 16px 0;" />
+
+      <p style="font-size: 12px; color: #777;">
+        This email was automatically generated from the StayBookVoice platform.
+      </p>
+    </div>
+  `,
     });
 
     return NextResponse.json({ success: true });
