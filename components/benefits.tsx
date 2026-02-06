@@ -4,56 +4,76 @@ const benefits = [
   {
     icon: TrendingDown,
     title: "Recover Lost Revenue",
-    description: "Missed calls convert into bookings automatically. No lead left behind.",
+    description:
+      "Missed calls convert into bookings automatically. No lead left behind, no revenue lost.",
+    stat: "40%",
+    statLabel: "revenue recovered",
   },
   {
     icon: Zap,
     title: "Higher Conversion per Call",
-    description: "Instant, accurate responses to every pricing and availability question.",
+    description:
+      "Instant, accurate responses to every pricing and availability question close more deals.",
+    stat: "3x",
+    statLabel: "conversion boost",
   },
   {
     icon: Clock,
     title: "24/7 Availability",
-    description: "Never miss a guest inquiry, whether it is 2 PM or 2 AM.",
+    description:
+      "Never miss a guest inquiry, whether it is 2 PM or 2 AM. Your AI never sleeps.",
+    stat: "100%",
+    statLabel: "uptime guaranteed",
   },
   {
     icon: Star,
     title: "Better Guest Experience",
-    description: "Your staff focuses on in-house guests while AI handles incoming calls.",
+    description:
+      "Your staff focuses on in-house guests while AI handles all incoming calls with care.",
+    stat: "4.9",
+    statLabel: "satisfaction score",
   },
 ];
 
 export function Benefits() {
   return (
-    <section className="relative border-t border-border/40 bg-secondary/20 py-24 lg:py-32">
-      <div className="mx-auto max-w-6xl px-6">
+    <section className="bg-secondary py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-16 text-center">
-          <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
-            Benefits
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+        <div className="mx-auto mb-16 max-w-3xl text-center">
+          <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
+            Results
+          </span>
+          <h2 className="mt-6 font-serif text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl lg:text-5xl">
             Why hotels choose StayBookVoice
           </h2>
         </div>
 
-        {/* Benefits grid */}
-        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+        {/* Benefits cards */}
+        <div className="grid gap-6 md:grid-cols-2">
           {benefits.map((benefit, index) => (
             <div
               key={index}
-              className="group flex gap-5 rounded-xl border border-border/60 bg-card p-6 transition-colors hover:border-primary/30"
+              className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                <benefit.icon className="h-5 w-5 text-primary" />
-              </div>
               <div>
-                <h3 className="mb-1.5 text-base font-semibold text-foreground">
+                <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
+                  <benefit.icon className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="mb-3 font-serif text-xl font-bold text-foreground">
                   {benefit.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
+                <p className="text-base leading-relaxed text-muted-foreground">
                   {benefit.description}
                 </p>
+              </div>
+              <div className="mt-8 flex items-baseline gap-2 border-t border-border pt-6">
+                <span className="font-serif text-4xl font-bold text-primary">
+                  {benefit.stat}
+                </span>
+                <span className="text-sm text-muted-foreground">
+                  {benefit.statLabel}
+                </span>
               </div>
             </div>
           ))}

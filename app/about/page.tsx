@@ -13,7 +13,7 @@ export default function AboutPage() {
     {
       title: "More Than Just AI",
       description:
-        "Our edge isn't just AI models -- it's owning the booking moment. We optimise for conversion, not conversations.",
+        "Our edge is not just AI models -- it is owning the booking moment. We optimise for conversion, not conversations.",
     },
     {
       title: "Built by the StayBook Team",
@@ -22,24 +22,28 @@ export default function AboutPage() {
     },
   ];
 
+  const stats = [
+    { value: "500+", label: "Hotels Powered" },
+    { value: "1M+", label: "Calls Handled" },
+    { value: "99.9%", label: "Uptime" },
+    { value: "24/7", label: "Always On" },
+  ];
+
   return (
     <section className="relative">
-      {/* Subtle grid */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,hsl(0_0%_50%/0.03)_1px,transparent_1px),linear-gradient(to_bottom,hsl(0_0%_50%/0.03)_1px,transparent_1px)] bg-[size:64px_64px]" />
+      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-32">
+        {/* Hero area */}
+        <div className="mx-auto max-w-4xl text-center">
+          <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
+            Our Story
+          </span>
 
-      <div className="relative mx-auto max-w-4xl px-6 py-24 lg:py-32">
-        <div className="text-center">
-          {/* Badge */}
-          <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
-            About
-          </p>
-
-          <h1 className="mb-6 text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl lg:text-5xl">
+          <h1 className="mt-6 font-serif text-4xl font-bold tracking-tight text-foreground text-balance sm:text-5xl lg:text-6xl">
             Powering hotel bookings with{" "}
-            <span className="text-primary">Voice AI</span>
+            <span className="italic text-primary">Voice AI</span>
           </h1>
 
-          <p className="mx-auto mb-16 max-w-2xl text-muted-foreground leading-relaxed text-pretty">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty">
             StayBookVoice is an AI-powered voice assistant built for hotels in
             India. We help properties capture every booking opportunity by
             answering calls, recovering missed leads, and automating guest
@@ -47,17 +51,37 @@ export default function AboutPage() {
           </p>
         </div>
 
+        {/* Stats row */}
+        <div className="mx-auto mt-20 grid max-w-4xl grid-cols-2 gap-6 md:grid-cols-4">
+          {stats.map((stat, index) => (
+            <div
+              key={index}
+              className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm"
+            >
+              <div className="font-serif text-3xl font-bold text-primary">
+                {stat.value}
+              </div>
+              <div className="mt-2 text-sm text-muted-foreground">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
         {/* Cards */}
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="mx-auto mt-20 grid max-w-5xl gap-6 md:grid-cols-2">
           {cards.map((card, index) => (
             <div
               key={index}
-              className="group rounded-xl border border-border/60 bg-card p-6 transition-colors hover:border-primary/30"
+              className="group rounded-2xl border border-border bg-card p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
-              <h3 className="mb-3 text-lg font-semibold text-foreground">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 font-serif text-lg font-bold text-primary">
+                {String(index + 1).padStart(2, "0")}
+              </div>
+              <h3 className="mb-3 font-serif text-xl font-bold text-foreground">
                 {card.title}
               </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
+              <p className="text-base leading-relaxed text-muted-foreground">
                 {card.description}
               </p>
             </div>
