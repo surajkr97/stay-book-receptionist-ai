@@ -1,37 +1,93 @@
-import { Badge } from "@/components/ui/badge"
-import { Languages } from "lucide-react"
+import { Languages } from "lucide-react";
 
 export function LanguageSupport() {
   return (
-    <section className="py-24 lg:py-32 bg-muted/50">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-4xl text-center">
-          <Badge variant="outline" className="mb-4">
-            <Languages className="mr-1 h-3 w-3" />
-            Bilingual Support
-          </Badge>
-          <h2 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl mb-6">
-            Speak Naturally, In Your Language
-          </h2>
-          <p className="text-lg text-muted-foreground mb-12 text-pretty">
-            StayBookVoice understands both Hindi and English, making every guest
-            feel at home
-          </p>
+    <section className="bg-secondary py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="grid items-center gap-16 lg:grid-cols-2">
+          {/* Left: content */}
+          <div>
+            <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
+              <Languages className="mr-1.5 inline h-3 w-3" />
+              Bilingual Support
+            </span>
+            <h2 className="mt-6 font-serif text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl lg:text-5xl">
+              Your guests speak naturally. So does our AI.
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty">
+              StayBookVoice understands both Hindi and English fluently, making
+              every guest feel welcomed and understood from the very first word.
+            </p>
+          </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border bg-linear-to-br from-primary/10 to-primary/5 p-8">
-              <div className="mb-4 text-6xl">&#x1F1EE;&#x1F1F3;</div>
-              <h3 className="mb-2 text-2xl font-bold">Hindi</h3>
-              <p className="text-muted-foreground">
-                "कमरे की बुकिंग करनी है" — Understood perfectly
-              </p>
+          {/* Right: language cards */}
+          <div className="flex flex-col gap-6">
+            {/* Hindi card */}
+            <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
+              <div className="mb-4 flex items-center gap-4">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-2xl">
+                  {"🇮🇳"}
+                </div>
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-foreground">
+                    Hindi
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Full conversational support
+                  </p>
+                </div>
+              </div>
+              <div className="rounded-xl bg-secondary p-5">
+                <p className="mb-3 font-serif text-base italic text-foreground">
+                  {'"kamre ki booking karni hai"'}
+                </p>
+                <div className="flex items-center gap-2">
+                  <div className="h-1.5 flex-1 rounded-full bg-primary/20">
+                    <div
+                      className="h-1.5 rounded-full bg-primary"
+                      style={{ width: "98%" }}
+                    />
+                  </div>
+                  <span className="text-xs font-bold text-primary">98%</span>
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Intent: room_booking | Confidence
+                </p>
+              </div>
             </div>
-            <div className="rounded-2xl border bg-linear-to-br from-accent/30 to-accent/10 p-8">
-              <div className="mb-4 text-6xl">&#x1F1EC;&#x1F1E7;</div>
-              <h3 className="mb-2 text-2xl font-bold">English</h3>
-              <p className="text-muted-foreground">
-                "I need to book a room" — Crystal clear
-              </p>
+
+            {/* English card */}
+            <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
+              <div className="mb-4 flex items-center gap-4">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-2xl">
+                  {"🇬🇧"}
+                </div>
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-foreground">
+                    English
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Crystal clear understanding
+                  </p>
+                </div>
+              </div>
+              <div className="rounded-xl bg-secondary p-5">
+                <p className="mb-3 font-serif text-base italic text-foreground">
+                  {'"I need to book a room for two nights"'}
+                </p>
+                <div className="flex items-center gap-2">
+                  <div className="h-1.5 flex-1 rounded-full bg-primary/20">
+                    <div
+                      className="h-1.5 rounded-full bg-primary"
+                      style={{ width: "99%" }}
+                    />
+                  </div>
+                  <span className="text-xs font-bold text-primary">99%</span>
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Intent: room_booking | Confidence
+                </p>
+              </div>
             </div>
           </div>
         </div>

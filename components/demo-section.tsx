@@ -1,35 +1,29 @@
 "use client";
 
 import { Play } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { AnimatedGradientBackground } from "@/components/ui/animated-gradient-background";
 
 export function DemoSection() {
   return (
-    <section id="demo" className="relative py-24 lg:py-32 overflow-hidden">
-      <AnimatedGradientBackground />
+    <section id="demo" className="py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        {/* Header */}
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
+            <Play className="mr-1.5 inline h-3 w-3" />
+            Live Demo
+          </span>
+          <h2 className="mt-6 font-serif text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl lg:text-5xl">
+            Watch it close a booking in real-time
+          </h2>
+          <p className="mt-5 text-lg text-muted-foreground">
+            A real hotel booking call handled entirely by our AI assistant.
+          </p>
+        </div>
 
-      <div className="container relative mx-auto px-4">
-        <div className="mx-auto max-w-4xl">
-          {/* Heading */}
-          <div className="text-center mb-12">
-            <Badge variant="outline" className="mb-4">
-              <Play className="mr-1 h-3 w-3" />
-              Live Demo
-            </Badge>
-
-            <h2 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl mb-4">
-              Hear It Close a Booking — Live
-            </h2>
-
-            <p className="text-lg text-muted-foreground text-pretty">
-              Watch a real hotel booking call handled by AI.
-            </p>
-          </div>
-
-          {/* Video Card */}
-          <div className="rounded-2xl border bg-card/80 backdrop-blur-sm p-6 shadow-lg">
-            <div className="relative w-full overflow-hidden rounded-xl aspect-video">
+        {/* Video container */}
+        <div className="mx-auto mt-16 max-w-5xl">
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
+            <div className="relative aspect-video w-full">
               <iframe
                 src="https://www.youtube.com/embed/GGswMLRIRgs"
                 title="StayBook Voice AI Demo"
@@ -38,23 +32,37 @@ export function DemoSection() {
                 allowFullScreen
               />
             </div>
+          </div>
 
-            {/* Conversation UI */}
-            <div className="mt-8 space-y-4">
-              <div className="rounded-lg border bg-muted/50 p-4">
-                <p className="mb-1 text-sm font-semibold">Guest:</p>
-                <p className="text-muted-foreground">
-                  "Check available rooms near the beach area"
+          {/* Conversation sample cards */}
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <div className="rounded-2xl border border-border bg-card p-7">
+              <div className="mb-4 flex items-center gap-3">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-xs font-bold text-foreground">
+                  G
+                </div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Guest
                 </p>
               </div>
-
-              <div className="rounded-lg border border-primary/30 bg-primary/5 p-4">
-                <p className="mb-1 text-sm font-semibold">StayBook Voice:</p>
-                <p className="text-muted-foreground">
-                  "I found 3 deluxe rooms available near the beach. Would you
-                  like to see pricing and amenities?"
+              <p className="font-serif text-lg italic leading-relaxed text-foreground">
+                {"\"Check available rooms near the beach area\""}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-primary/20 bg-primary/5 p-7">
+              <div className="mb-4 flex items-center gap-3">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                  AI
+                </div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                  StayBook Voice
                 </p>
               </div>
+              <p className="font-serif text-lg italic leading-relaxed text-foreground">
+                {
+                  "\"I found 3 deluxe rooms available near the beach. Would you like to see pricing and amenities?\""
+                }
+              </p>
             </div>
           </div>
         </div>

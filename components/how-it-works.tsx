@@ -1,67 +1,91 @@
-import { Mic, Brain, Plug, CheckCircle } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
-import { AnimatedGradientBackground } from "@/components/ui/animated-gradient-background"
+import { Mic, Brain, Plug, CheckCircle } from "lucide-react";
 
 const steps = [
   {
     icon: Mic,
+    step: "01",
     title: "Guest calls in Hindi or English",
-    description: "Natural booking conversations in the guest's language",
+    description:
+      "Natural booking conversations in the language your guest is most comfortable with.",
   },
   {
     icon: Brain,
-    title: "AI understands booking intent & dates",
+    step: "02",
+    title: "AI understands booking intent",
     description:
-      "Handles “aaj / kal / parson”, room types, pricing & availability",
+      'Handles "aaj / kal / parson", room types, pricing & availability with natural intelligence.',
   },
   {
     icon: Plug,
+    step: "03",
     title: "Connected to Staybook PMS",
-    description: "Live availability, pricing & booking rules sync in real-time",
+    description:
+      "Live availability, pricing & booking rules sync with your property management system in real-time.",
   },
   {
     icon: CheckCircle,
-    title: "Booking closed or payment followed up",
-    description: "Automated confirmations or smart handover to staff",
+    step: "04",
+    title: "Booking closed or followed up",
+    description:
+      "Automated confirmations, payment links, or smart handover to your front desk staff.",
   },
 ];
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="relative py-24 lg:py-32 bg-muted/50 overflow-hidden">
-      <AnimatedGradientBackground />
-
-      <div className="container relative mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center mb-16">
-          <Badge variant="outline" className="mb-4">
-            Process
-          </Badge>
-          <h2 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl mb-4">How It Works</h2>
-          <p className="text-lg text-muted-foreground text-pretty">
-            Simple, seamless, and smart — your guests get instant assistance
+    <section
+      id="how-it-works"
+      className="relative bg-secondary py-24 lg:py-32"
+    >
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        {/* Header */}
+        <div className="mx-auto mb-20 max-w-3xl text-center">
+          <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
+            How It Works
+          </span>
+          <h2 className="mt-6 font-serif text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl lg:text-5xl">
+            From call to confirmed booking
+          </h2>
+          <p className="mt-5 text-lg text-muted-foreground">
+            Four simple steps. Fully automated.
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, index) => (
-            <div key={index} className="relative flex flex-col items-center text-center">
-              <div className="relative mb-6">
-                <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-primary/30 bg-background/50 backdrop-blur-sm">
-                  <step.icon className="h-8 w-8 text-primary" />
+        {/* Steps -- vertical timeline on mobile, horizontal on desktop */}
+        <div className="relative">
+          {/* Horizontal connector line (desktop only) */}
+          <div className="absolute left-0 right-0 top-[60px] hidden h-px bg-border lg:block" />
+
+          <div className="grid gap-12 lg:grid-cols-4 lg:gap-8">
+            {steps.map((step, index) => (
+              <div key={index} className="relative">
+                {/* Step number circle */}
+                <div className="relative z-10 mb-8 flex h-[120px] w-[120px] flex-col items-center justify-center rounded-full border-2 border-border bg-card shadow-sm lg:mx-auto">
+                  <span className="text-xs font-bold uppercase tracking-widest text-primary">
+                    Step
+                  </span>
+                  <span className="font-serif text-3xl font-bold text-foreground">
+                    {step.step}
+                  </span>
                 </div>
-                {/* <div className="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground shadow-lg">
-                  {index + 1}
-                </div> */}
+
+                {/* Content */}
+                <div className="lg:text-center">
+                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 lg:mx-auto">
+                    <step.icon className="h-5 w-5 text-primary" />
+                  </div>
+                  <h3 className="mb-3 font-serif text-lg font-bold text-foreground text-balance">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
+                    {step.description}
+                  </p>
+                </div>
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-balance">{step.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed text-pretty">{step.description}</p>
-              {index < steps.length - 1 && (
-                <div className="absolute left-[60%] top-10 hidden h-0.5 w-[80%] bg-linear-to-r from-primary/30 to-transparent lg:block" />
-              )}
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

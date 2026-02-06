@@ -4,160 +4,239 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail, Phone, MapPin } from "lucide-react";
 import { toast } from "react-toastify";
 
 export default function ContactFormSection() {
   const [loading, setLoading] = useState(false);
 
-const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
-  if (loading) return;
-  setLoading(true);
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (loading) return;
+    setLoading(true);
 
-  const form = e.currentTarget;
+    const form = e.currentTarget;
 
-  const data = {
-    hotel_name: form.hotel_name.value.trim(),
-    city: form.city.value.trim(),
-    email: form.email.value.trim(),
-    phone: form.phone.value.trim(),
-    message: form.message.value.trim(),
+    const data = {
+      hotel_name: form.hotel_name.value.trim(),
+      city: form.city.value.trim(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim(),
+      message: form.message.value.trim(),
+    };
+
+    if (
+      !data.hotel_name ||
+      !data.city ||
+      !data.email ||
+      !data.phone ||
+      !data.message
+    ) {
+      toast.error("Please fill all required fields");
+      setLoading(false);
+      return;
+    }
+
+    const toastId = toast.loading("Sending request...");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      toast.dismiss(toastId);
+
+      if (res.ok) {
+        toast.success("Demo request sent successfully!");
+        form.reset();
+      } else {
+        const error = await res.json();
+        toast.error(error?.error || "Something went wrong");
+      }
+    } catch {
+      toast.dismiss(toastId);
+      toast.error("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  if (
-    !data.hotel_name ||
-    !data.city ||
-    !data.email ||
-    !data.phone ||
-    !data.message
-  ) {
-    toast.error("Please fill all required fields");
-    setLoading(false);
-    return;
-  }
-
-  const toastId = toast.loading("Sending request...");
-
-  try {
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-
-    toast.dismiss(toastId);
-
-    if (res.ok) {
-      toast.success("Demo request sent 🚀");
-      form.reset();
-    } else {
-      const error = await res.json();
-      toast.error(error?.error || "Something went wrong");
-    }
-  } catch {
-    toast.dismiss(toastId);
-    toast.error("Network error. Please try again.");
-  } finally {
-    setLoading(false);
-  }
-};
-
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden border-t border-white/5 bg-gradient-to-b from-[#0b0f1a] via-[#0f172a] to-[#0b0f1a]"
-    >
-      {/* Subtle animated grid */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:28px_28px]" />
+    <section className="relative">
+      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-32">
+        {/* Header */}
+        <div className="mx-auto mb-20 max-w-3xl text-center">
+          <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
+            Get Started
+          </span>
+          <h1 className="mt-6 font-serif text-4xl font-bold tracking-tight text-foreground text-balance sm:text-5xl lg:text-6xl">
+            Bring <span className="italic text-primary">Voice AI</span> to your hotel
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground text-pretty">
+            See how StayBookVoice answers calls, recovers missed bookings, and
+            increases revenue -- automatically.
+          </p>
+        </div>
 
-      {/* Soft animated glows */}
-      <div className="pointer-events-none absolute -left-40 top-20 h-[420px] w-[420px] animate-pulse rounded-full bg-blue-500/20 blur-[160px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-10 h-[420px] w-[420px] animate-pulse rounded-full bg-purple-500/20 blur-[160px] delay-1000" />
-
-      <div className="container relative mx-auto px-4 py-24 lg:py-32">
-        <div className="mx-auto max-w-3xl text-center">
-          {/* Badge */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-white/90 backdrop-blur">
-            🚀 Get Started with StayBookVoice
+        <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-5">
+          {/* Contact info cards */}
+          <div className="flex flex-col gap-6 lg:col-span-2">
+            <ContactInfoCard
+              icon={Mail}
+              title="Email Us"
+              detail="hello@staybookvoice.com"
+              description="We typically respond within 2 hours"
+            />
+            <ContactInfoCard
+              icon={Phone}
+              title="Call Us"
+              detail="+91 92203 43123"
+              description="Mon - Sat, 9am to 7pm IST"
+            />
+            <ContactInfoCard
+              icon={MapPin}
+              title="Visit Us"
+              detail="New Delhi, India"
+              description="Schedule a meeting at our office"
+            />
           </div>
 
-          {/* Heading */}
-          <h2 className="mb-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Bring{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
-              Voice AI
-            </span>{" "}
-            to Your Hotel
-          </h2>
-
-          <p className="mb-12 text-lg text-white/70 sm:text-xl">
-            See how StayBookVoice answers calls, recovers missed bookings, and
-            increases revenue — automatically.
-          </p>
-
-          {/* Form Card */}
-          <div className="relative rounded-2xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
-            {/* Card glow */}
-            <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-500/10 via-transparent to-purple-500/10 opacity-60 animate-pulse" />
+          {/* Form */}
+          <div className="rounded-2xl border border-border bg-card p-8 shadow-lg sm:p-10 lg:col-span-3">
+            <h3 className="mb-2 font-serif text-2xl font-bold text-foreground">
+              Request a Demo
+            </h3>
+            <p className="mb-8 text-sm text-muted-foreground">
+              Fill out the form and our team will get back to you within 24 hours.
+            </p>
 
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="relative grid gap-5 text-left"
+              className="flex flex-col gap-5"
             >
               <div className="grid gap-4 sm:grid-cols-2">
-                <Input
-                  name="hotel_name"
-                  className="bg-background/80"
-                  placeholder="Hotel Name"
-                  required
-                />
-                <Input
-                  name="city"
-                  className="bg-background/80"
-                  placeholder="City"
-                  required
-                />
+                <div>
+                  <label
+                    htmlFor="hotel_name"
+                    className="mb-2 block text-sm font-medium text-foreground"
+                  >
+                    Hotel Name
+                  </label>
+                  <Input
+                    id="hotel_name"
+                    name="hotel_name"
+                    className="h-12 rounded-lg bg-background"
+                    placeholder="e.g. Hotel Paradise"
+                    required
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="city"
+                    className="mb-2 block text-sm font-medium text-foreground"
+                  >
+                    City
+                  </label>
+                  <Input
+                    id="city"
+                    name="city"
+                    className="h-12 rounded-lg bg-background"
+                    placeholder="e.g. New Delhi"
+                    required
+                  />
+                </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <Input
-                  name="email"
-                  type="email"
-                  className="bg-background/80"
-                  placeholder="Work Email"
-                  required
-                />
-                <Input
-                  name="phone"
-                  type="tel"
-                  className="bg-background/80"
-                  placeholder="Phone Number"
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="mb-2 block text-sm font-medium text-foreground"
+                  >
+                    Work Email
+                  </label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    className="h-12 rounded-lg bg-background"
+                    placeholder="you@hotel.com"
+                    required
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="phone"
+                    className="mb-2 block text-sm font-medium text-foreground"
+                  >
+                    Phone Number
+                  </label>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    className="h-12 rounded-lg bg-background"
+                    placeholder="+91 XXXXX XXXXX"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="message"
+                  className="mb-2 block text-sm font-medium text-foreground"
+                >
+                  Tell us about your hotel
+                </label>
+                <Textarea
+                  id="message"
+                  name="message"
+                  placeholder="Number of rooms, daily call volume, challenges you face..."
+                  className="min-h-[140px] rounded-lg bg-background"
                   required
                 />
               </div>
-
-              <Textarea
-                name="message"
-                placeholder="Tell us about your hotel (rooms, calls/day, challenges)"
-                className="min-h-[120px] bg-background/80"
-                required
-              />
 
               <Button
                 type="submit"
                 size="lg"
                 disabled={loading}
-                className="group w-full bg-gradient-to-r from-blue-600 via-cyan-600 to-purple-600 text-base text-white transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+                className="h-14 w-full rounded-lg bg-foreground text-base font-medium text-background hover:bg-foreground/90"
               >
                 {loading ? "Sending..." : "Request a Demo"}
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </form>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function ContactInfoCard({
+  icon: Icon,
+  title,
+  detail,
+  description,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  detail: string;
+  description: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+      <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+        <Icon className="h-5 w-5 text-primary" />
+      </div>
+      <h4 className="mb-1 font-serif text-lg font-bold text-foreground">{title}</h4>
+      <p className="text-base font-medium text-foreground">{detail}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+    </div>
   );
 }
